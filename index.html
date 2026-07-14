@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Remote Control</title>
+<style>
+body{
+font-family:Arial;
+text-align:center;
+padding:20px;
+}
+button{
+width:200px;
+height:50px;
+margin:10px;
+font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<h2>Remote Control</h2>
+
+<button onclick="send('HOME')">🏠 Home</button><br>
+<button onclick="send('BACK')">⬅ Back</button><br>
+<button onclick="send('RECENT')">📱 Recent</button><br>
+<button onclick="send('lock')">🔒 Lock</button><br>
+<button onclick="send('torch')">🔦 Torch</button>
+
+<script>
+function send(cmd){
+fetch("https://trigger.macrodroid.com/3e06e73a-d794-418b-b625-021908f2171a/mdwc-add?text="+encodeURIComponent(cmd));
+}
+</script>
+
+</body>
+</html>
